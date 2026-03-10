@@ -1,0 +1,11 @@
+use mydb;
+
+select 
+  order_id,
+  avg(quantity) as avg_quantity
+from (
+  select *
+  from order_details
+  where quantity > 10
+) as filtered_orders
+group by order_id;

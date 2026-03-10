@@ -1,0 +1,18 @@
+use mydb;
+
+drop function if exists divide_values;
+
+delimiter //
+create function divide_values(a float, b float)
+returns float
+deterministic
+begin
+  return a / b;
+end //
+delimiter ;
+select
+  order_id,
+  product_id,
+  quantity,
+  divide_values(quantity, 2) as result
+from order_details;

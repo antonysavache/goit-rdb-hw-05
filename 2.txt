@@ -1,0 +1,8 @@
+use mydb;
+
+select *, 
+    (select shipper_id from orders where orders.id = order_details.order_id) as shipper_id
+from order_details
+where order_id in (
+    select id from orders where shipper_id = 3
+);

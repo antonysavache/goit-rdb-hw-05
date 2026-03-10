@@ -1,0 +1,9 @@
+use mydb;
+
+select *,
+(
+	select customer_id
+	from orders
+    where order_details.order_id = orders.id
+)  as customer_id
+from order_details 
